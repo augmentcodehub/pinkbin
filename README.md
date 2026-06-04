@@ -23,12 +23,12 @@
 ## 下载
 
 <p align="center">
-  <a href="https://github.com/cccyd2003-qwq/pinkbin/releases/latest"><img src="https://img.shields.io/badge/⬇_下载最新版_(Windows)-ff69b4?style=for-the-badge&logo=windows&logoColor=white" height="42"></a>
+  <a href="https://github.com/augmentcodehub/pinkbin/releases/latest"><img src="https://img.shields.io/badge/⬇_下载最新版_(Windows)-ff69b4?style=for-the-badge&logo=windows&logoColor=white" height="42"></a>
 </p>
 
 | 平台 | 文件 | 备注 |
 |---|---|---|
-| **Windows 10 / 11 (x64)** | [`Pinkbin_x.x.x_x64-setup.exe`](https://github.com/cccyd2003-qwq/pinkbin/releases/latest)（NSIS）<br>[`Pinkbin_x.x.x_x64_en-US.msi`](https://github.com/cccyd2003-qwq/pinkbin/releases/latest)（MSI） | 首次启动 SmartScreen 拦截：点"更多信息"→"仍要运行"。NTFS MFT 直读需要管理员权限，安装包带 manifest 自动 UAC |
+| **Windows 10 / 11 (x64)** | [`Pinkbin_x.x.x_x64-setup.exe`](https://github.com/augmentcodehub/pinkbin/releases/latest)（NSIS）<br>[`Pinkbin_x.x.x_x64_en-US.msi`](https://github.com/augmentcodehub/pinkbin/releases/latest)（MSI） | 首次启动 SmartScreen 拦截：点"更多信息"→"仍要运行"。NTFS MFT 直读需要管理员权限，安装包带 manifest 自动 UAC |
 
 > macOS / Linux 暂不提供预编译版（macOS 还没有签名证书，Linux 也没在真实机器上验过）。你可以自己 `pnpm tauri build` 编译。等有签名通道 + 真机验证后会把 release 矩阵加回来——欢迎 PR。
 
@@ -146,7 +146,7 @@ Windows 上直读 NTFS Master File Table（其他平台用 jwalk 跨平台 walke
 ### 开发
 
 ```bash
-git clone https://github.com/cccyd2003-qwq/pinkbin.git && cd pinkbin
+git clone https://github.com/augmentcodehub/pinkbin.git && cd pinkbin
 pnpm install
 pnpm tauri dev            # 桌面 app（首次会编译 Rust 依赖，5-15 分钟）
 pnpm -C apps/desktop dev  # 仅前端，浏览器调试，mock 后端

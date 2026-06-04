@@ -1263,7 +1263,7 @@ fn set_advisor(
     base_url: Option<String>,
 ) -> Result<(), String> {
     let p = match provider.as_str() {
-        "openai" => Provider::OpenAI {
+        "openai" | "relay" => Provider::OpenAI {
             api_key: api_key.ok_or_else(|| "api_key required".to_string())?,
             model,
             base_url: base_url.unwrap_or_else(|| "https://api.openai.com/v1".to_string()),

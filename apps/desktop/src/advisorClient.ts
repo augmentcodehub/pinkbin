@@ -5,7 +5,7 @@
 
 import type { AdvisorRequest, AdvisorResponse } from './types';
 
-export type Provider = 'openai' | 'anthropic' | 'gemini' | 'ollama';
+export type Provider = 'openai' | 'relay' | 'anthropic' | 'gemini' | 'ollama';
 
 export interface AdvisorSettings {
   provider: Provider;
@@ -92,7 +92,7 @@ export async function callAdvisor(
   const userPrompt = JSON.stringify(req, null, 2);
   let raw = '';
 
-  if (settings.provider === 'openai') {
+  if (settings.provider === 'openai' || settings.provider === 'relay') {
     const url = (settings.baseUrl || 'https://api.openai.com/v1').replace(/\/$/, '');
     const r = await fetch(`${url}/chat/completions`, {
       method: 'POST',
@@ -227,7 +227,7 @@ async function runChatRaw(system: string, user: string, images?: ChatImage[]): P
   const fullUser = user;
   const imgs = images ?? [];
 
-  if (settings.provider === 'openai') {
+  if (settings.provider === 'openai' || settings.provider === 'relay') {
     const url = (settings.baseUrl || 'https://api.openai.com/v1').replace(/\/$/, '');
     const userContent: unknown = imgs.length === 0
       ? fullUser

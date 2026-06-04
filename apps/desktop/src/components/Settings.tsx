@@ -12,14 +12,15 @@ type Props = { onClose: () => void };
 // universal standard for relays + national providers).
 function detectProvider(baseUrl: string): Provider {
   const u = baseUrl.toLowerCase();
-  if (!u) return 'openai';
+  if (!u) return 'relay';
   if (u.includes('11434') || u.includes('localhost') || u.includes('127.0.0.1') || u.includes('/api/chat')) return 'ollama';
   // 识别带 anthropic 字样的代理子域名（如 anthropic.novadiffusion.com），
   // 不仅是官方 anthropic.com。误识别风险极小——OpenAI 协议代理几乎不会
   // 把 anthropic 写进域名里。
   if (u.includes('anthropic') || u.includes('/v1/messages')) return 'anthropic';
   if (u.includes('googleapis.com') || u.includes('generativelanguage')) return 'gemini';
-  return 'openai';
+  if (u.includes('openai.com') || u.includes('/v1/chat/completions')) return 'openai';
+  return 'relay';
 }
 
 export function Settings({ onClose }: Props) {
@@ -80,7 +81,7 @@ export function Settings({ onClose }: Props) {
 
         <p className="hint">
           <Info size={12} />
-          <span>填你服务商给你的 Base URL、API Key 和模型名。OpenAI、DeepSeek、Kimi、各种中转都直接填就能用；本地 Ollama 不用 Key。</span>
+          <span>Base URL、API Key 和模型名都由你自己填写；程序不写死任何中转站地址。OpenAI 兼容中转、DeepSeek、Kimi 这类都直接填就能用；本地 Ollama 不用 Key。</span>
         </p>
 
         <label className="field">
@@ -120,7 +121,7 @@ export function Settings({ onClose }: Props) {
           <input
             value={model}
             onChange={(e) => setModel(e.target.value)}
-            placeholder="gpt-4o-mini · deepseek-chat · claude-haiku-4-5 …"
+                placeholder="gpt-4o-mini · deepseek-chat · claude-haiku-4-5 · 你中转站支持的模型名"
           />
         </label>
 
